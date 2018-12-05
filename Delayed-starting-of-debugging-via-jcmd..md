@@ -31,7 +31,7 @@ In contrast to the oncaught and onthrow options, the oncmd option does not requi
 Analog to the oncaught and onthrow options, we only support oncmd=y when the backend is a server (server=y). For the oncaught and onthrow options this is an indirect requirement of having to have launch= specified, which is only supported for the server mode.
 
 ## Specification
-The new jdwp agent option shall be oncmd. It is a boolean option and can have the values 'y' if enabled or 'n' is disabled.
+The new jdwp agent option shall be oncmd. It is a boolean option and can have the values 'y' if enabled or 'n' if disabled.
 
 By default the option is not enabled.
 
