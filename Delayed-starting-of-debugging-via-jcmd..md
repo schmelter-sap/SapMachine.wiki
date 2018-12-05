@@ -39,6 +39,6 @@ If the oncmd option is enabled, the launch option of the jdwp agent must not be 
 
 If the oncmd option is enabled, the server mode of the jdwp agent must be enabled via server=y. If this is not the case, the agent exists with an error message.
 
-If the oncmd option is enabled, the debugging backend only requests the needed JVMTI capabilities, but does not already fully initialized itseld. In particular, it will not yet start the transports and activate the JVMTI capabilities it needs for debugging. This is the same behaviour as when the jdwp agent options onthrow or onuncaught were given. The full start of the debugging backend will only be performed if a user issues the VM.start_java_debugging jcmd. Only the first command starts the debugging backend fully. All further commands just report that the backend was already started.
+If the oncmd option is enabled, the debugging backend only requests the needed JVMTI capabilities, but does not already fully initializes itseld. In particular, it will not yet start the transports and activate the JVMTI capabilities it needs for debugging. This is the same behaviour as when the jdwp agent options onthrow or onuncaught were given. The full start of the debugging backend will only be performed if a user issues the VM.start_java_debugging jcmd. Only the first command starts the debugging backend fully. All further commands just report that the backend was already started.
 
 If the oncmd option is not enabled, the VM.start_java_debugging jcmd reports that it could not start debugging.
