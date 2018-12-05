@@ -24,7 +24,7 @@ A new option to the jdwp agent (oncmd=y|n) is required to enable the delayed sta
 There already exist two jdwp agent options (onthrow and onuncaught) which allow the debugging to be started delayed, when a specific error occurs. But in situations where it is easier to detect a error condition from outside the VM (e.g. because a health check failed), one cannot start the debugging delayed.
 
 ## Solution
-An additional option for the jdwp agent, which when enabled delays the starting of the debugging backend until requested via a jcmd command. Like in case of the onthrow and onuncaught options, when the oncmd=y option is given, the debugger backend does not starts up directly. This happens later (if at all) when the user requests it via the VM.start_java_debugging jcmd.
+Add an additional option (oncmd) for the jdwp agent. If it is enabled, it delays the starting of the debugging backend until requested via a jcmd command. Like in case of the onthrow and onuncaught options, when the oncmd=y option is given, the debugger backend does not starts up directly. This happens later (if at all) when the user requests it via the VM.start_java_debugging jcmd.
 
 In contrast to the oncaught and onthrow options, the oncmd option does not requires the launch option to be set too, since whoever will trigger the start of the debugging from the outside can launch whatever he wants. In fact, we do not allow a launch to be specified with oncmd=y.
 
