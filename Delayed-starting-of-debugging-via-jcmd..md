@@ -25,3 +25,14 @@ In contrast to the oncaught and onthrow options, the oncmd option does not requi
 Analog to the oncaught and onthrow options, we only support oncmd=y when the backend is a server (server=y). For the oncaught and onthrow options this is an indirect requirement of having to have launch= specified, which is only supported for the server mode.
 
 ## Specification
+The new jdwp agent option shall be oncmd. It is a boolean option and can have the values 'y' if enabled or 'n' is disabled.
+
+By default the option is not enabled.
+
+If the oncmd option is enabled, the launch option of the jdwp agent must not be set. If launch is set, the agent exits with an error message.
+
+If the oncmd option is enabled, the server mode of the jdwp agent must be enabled via server=y. If this is not the case, the agent exists with an error message.
+
+If the oncmd option is enabled, the debugging backend only requests the needed JVMTI capabilities, but does not already fully initialized itseld. In particular, it will not yet start the transports and activate the JVMTI capabilities it needs for debugging. This is the same behaviour as when the jdwp agent options onthrow or onuncaught were given. The full start of the debugging backend will only be performed if a user issues the VM.start_java_debugging jcmd. Only the first command starts the debugging backend fully. All further commands just report that the backend was already started.
+
+If the oncmd option is not enabled, the VM.start_java_debugging jcmd reports that it could not start debugging.
